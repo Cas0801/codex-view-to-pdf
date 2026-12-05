@@ -1,0 +1,13 @@
+.DS_Store
+*.app/
+*.xcarchive/
+*.pdf
+*.zip
+*.dSYM/
+dist/
+work/
+captures/
+screenshots/
+frame-*.png
+.env
+.env.*
