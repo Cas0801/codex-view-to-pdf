@@ -3,19 +3,19 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Codex PDF</string>
+	<string>ChatFrame</string>
 	<key>CFBundleExecutable</key>
-	<string>CodexPDF</string>
+	<string>ChatFrame</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.codex-view-to-pdf.menu</string>
 	<key>CFBundleName</key>
-	<string>Codex PDF</string>
+	<string>ChatFrame</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.1.0</string>
+	<string>0.1.1</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSHighResolutionCapable</key>

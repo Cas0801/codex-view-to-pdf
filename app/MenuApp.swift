@@ -126,11 +126,11 @@ final class MenuApp: NSObject, NSApplicationDelegate, UNUserNotificationCenterDe
     var outputFolder: URL {
         if let path = defaults.string(forKey: "outputFolder") { return URL(fileURLWithPath: path) }
         return FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Codex PDF", isDirectory: true)
+            .appendingPathComponent("ChatFrame", isDirectory: true)
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        status.button?.image = NSImage(systemSymbolName: "doc.text.viewfinder", accessibilityDescription: "Codex PDF")
+        status.button?.image = NSImage(systemSymbolName: "doc.text.viewfinder", accessibilityDescription: "ChatFrame")
         state.isEnabled = false
         let menu = NSMenu()
         menu.addItem(state)
@@ -200,8 +200,8 @@ final class MenuApp: NSObject, NSApplicationDelegate, UNUserNotificationCenterDe
         let recording = CGPreflightScreenCaptureAccess()
         let scrolling = CGPreflightPostEventAccess()
         let alert = NSAlert()
-        alert.messageText = "Codex PDF 权限"
-        alert.informativeText = "录屏：\(recording ? "已允许" : "未允许")\n自动滚动：\(scrolling ? "已允许" : "未允许")\n\n首次使用请在「隐私与安全」为「Codex PDF」开启录屏与系统录音，以及设备控制和数据访问（部分系统版本称无障碍），然后退出并重新打开本工具。"
+        alert.messageText = "ChatFrame 权限"
+        alert.informativeText = "录屏：\(recording ? "已允许" : "未允许")\n自动滚动：\(scrolling ? "已允许" : "未允许")\n\n首次使用请在「隐私与安全」为「ChatFrame」开启录屏与系统录音，以及设备控制和数据访问（部分系统版本称无障碍），然后退出并重新打开本工具。"
         alert.addButton(withTitle: "好")
         if !recording || !scrolling { alert.addButton(withTitle: "请求缺少的权限") }
         NSApp.activate()
@@ -308,7 +308,7 @@ final class MenuApp: NSObject, NSApplicationDelegate, UNUserNotificationCenterDe
         center.getNotificationSettings { settings in
             guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else { return }
             let content = UNMutableNotificationContent()
-            content.title = "Codex PDF 已导出"
+            content.title = "ChatFrame 已导出"
             content.body = output.lastPathComponent
             content.userInfo = ["path": output.path]
             center.add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
